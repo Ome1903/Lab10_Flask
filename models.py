@@ -8,6 +8,11 @@ class User(UserMixin, db.Model):
     id = db.Column(db.Integer, primary_key=True)
     email = db.Column(db.String(150), unique=True, nullable=False)
     password = db.Column(db.String(256), nullable=False)
+    
+    role = db.Column(db.String(20), default='viewer')
+    
+    display_name = db.Column(db.String(100))
+    image_filename = db.Column(db.String(255))
 
     def __repr__(self):
         return f'<User {self.email}>'
